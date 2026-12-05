@@ -245,7 +245,7 @@
     return true;
   }
 
-  window.CheerSignature = {
+  window.Signature = {
     canvas,
     pad,
     context,
