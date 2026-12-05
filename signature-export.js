@@ -14,7 +14,7 @@
     return getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
   }
 
-  window.Signature.addEventListener("resize", resize);
+  window.addEventListener("resize", resize);
   function toCanvasPoint(point) {
     const bounds = canvas.getBoundingClientRect();
     return { x: point.x * bounds.width, y: point.y * bounds.height };
@@ -29,11 +29,11 @@
       targetContext.strokeStyle = color || stroke.color;
       targetContext.beginPath();
       targetContext.moveTo(
-        toCanvasPoint(stroke.points[0]).x * targetWidth,
-        toCanvasPoint(stroke.points[0]).y * targetHeight
+        toCanvasPoint(stroke.points[0]).x ,
+        toCanvasPoint(stroke.points[0]).y
       );
       for (const point of stroke.points.slice(1)) {
-        targetContext.lineTo(toCanvasPoint(point).x * targetWidth, toCanvasPoint(point).y * targetHeight);
+        targetContext.lineTo(toCanvasPoint(point).x, toCanvasPoint(point).y);
       }
       targetContext.stroke();
     }
@@ -60,7 +60,7 @@
   // Convert pointer coordinates from the viewport to canvas space.
   function signaturePoint(event) {
     const bounds = canvas.getBoundingClientRect();
-    return { x: (event.clientX - bounds.left) * pixelRatio / (bounds.width || 1), y: (event.clientY - bounds.top) * pixelRatio / (bounds.height || 1) };
+    return { x: (event.clientX - bounds.left) / (bounds.width || 1), y: (event.clientY - bounds.top) / (bounds.height || 1) };
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -70,14 +70,12 @@
     isDrawing = true;
     currentStroke = {
       color: getStrokeColor(),
-      points: [point, { x: toCanvasPoint({ x: point.x, y: point.y + 0.1 }).x, 
-        y: toCanvasPoint({ x: point.x, y: point.y + 0.1 }).y }]
+      points: [point]
     };
     strokes.push(currentStroke);
     context.strokeStyle = currentStroke.color;
     context.beginPath();
     context.moveTo(toCanvasPoint(point).x, toCanvasPoint(point).y);
-    context.lineTo(toCanvasPoint({ x: point.x + 0.1, y: point.y + 0.1 }).x, toCanvasPoint({ x: point.x + 0.1, y: point.y + 0.1 }).y);
     context.stroke();
     hasSignature = true;
     pad.setAttribute("aria-invalid", "false");
