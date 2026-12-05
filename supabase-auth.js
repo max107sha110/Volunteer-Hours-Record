@@ -72,7 +72,7 @@
     accountEmail.textContent = testMode ? "Test mode (login skipped)" : signedIn ? user.email || "Signed in" : "";
     signOutButton.hidden = testMode;
     if (signedIn) {
-      requestAnimationFrame(() => window.CheerSignature?.resize());
+      requestAnimationFrame(() => window.Signature?.resize());
     } else {
       authPassword.value = "";
     }
