@@ -822,18 +822,16 @@
   <script src="supabase-auth.js"></script>
   <script src="signature-export.js"></script>
   <script>
-
-
     // Cache the main form and result elements used throughout this script.
     const form = document.querySelector("#hours-form");
     const result = document.querySelector("#result");
     const formStatus = document.querySelector("#form-status");
-    const signatureCanvas = window.CheerSignature.canvas;
-    const signaturePad = window.CheerSignature.pad;
+    const signatureCanvas = window.Signature.canvas;
+    const signaturePad = window.Signature.pad;
     const themeToggle = document.getElementById("theme-toggle");
     const root = document.documentElement;
     const validThemes = ["light", "dark"];
-    
+
     const recordFields = {
        organizationName: document.querySelector("#record-organization"),
       volunteerName: document.querySelector("#record-volunteer"),
@@ -883,14 +881,14 @@
     };
 
     const safeText = (value) => value == null ? "—" : value.toString().trim() || "—";
-    // storage key value is a placeholder; replace if needed
+
     const storageKey = "volunteer-service-records-v1";
     const historyPanel = document.querySelector("#history-panel");
     const historyRows = document.querySelector("#history-rows");
     let savedRecords = [];
     let visibleHistoryRecords = [];
     let visibleHistoryName = "";
-    // records are stored in a JSON file
+
     function readSavedRecords() {
       const saved = localStorage.getItem(storageKey);
       if (saved === null) return [];
@@ -1056,7 +1054,7 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      if (!window.CheerSignature.hasSignature()) {
+      if (!window.Signature.hasSignature()) {
         signaturePad.setAttribute("aria-invalid", "true");
         signatureCanvas.setAttribute("aria-invalid", "true");
         formStatus.textContent = "Please add the representative's handwritten signature before creating the record.";
@@ -1089,7 +1087,7 @@
         recordFields.serviceNotes.textContent = "No additional notes recorded.";
       }
 
-      const signatureImage = window.CheerSignature.toBlackDataURL();
+      const signatureImage = window.Signature.toBlackDataURL();
       document.querySelector("#record-signature").src = signatureImage;
       const newRecord = {
         organizationName: safeText(values.get("organizationName")),
@@ -1140,7 +1138,7 @@
         formStatus.textContent = "There are no saved service events to download for this volunteer.";
         return;
       }
-      window.CheerSignature.downloadHistory(visibleHistoryRecords, visibleHistoryName, displayDate, formStatus);
+      window.Signature.downloadHistory(visibleHistoryRecords, visibleHistoryName, displayDate, formStatus);
     });
 
     document.querySelector("#edit-button").addEventListener("click", () => {
