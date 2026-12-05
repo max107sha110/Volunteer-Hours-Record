@@ -15,7 +15,11 @@
   }
 
   window.Signature.addEventListener("resize", resize);
-
+  function toCanvasPoint(point) {
+    const bounds = canvas.getBoundingClientRect();
+    return { x: point.x * bounds.width, y: point.y * bounds.height };
+  }
+  
   function drawStrokes(targetContext, color) {
     const bounds = canvas.getBoundingClientRect();
     const targetWidth = targetContext.canvas.width / Math.max(bounds.width, 1);
@@ -25,11 +29,11 @@
       targetContext.strokeStyle = color || stroke.color;
       targetContext.beginPath();
       targetContext.moveTo(
-        stroke.points[0].x * targetWidth,
-        stroke.points[0].y * targetHeight
+        toCanvasPoint(stroke.points[0]).x * targetWidth,
+        toCanvasPoint(stroke.points[0]).y * targetHeight
       );
       for (const point of stroke.points.slice(1)) {
-        targetContext.lineTo(point.x * targetWidth, point.y * targetHeight);
+        targetContext.lineTo(toCanvasPoint(point).x * targetWidth, toCanvasPoint(point).y * targetHeight);
       }
       targetContext.stroke();
     }
@@ -66,13 +70,14 @@
     isDrawing = true;
     currentStroke = {
       color: getStrokeColor(),
-      points: [point, { x: (point.x + 0.1) * pixelRatio / (bounds.width || 1), y: (point.y + 0.1) * pixelRatio / (bounds.height || 1) }]
+      points: [point, { x: toCanvasPoint({ x: point.x, y: point.y + 0.1 }).x, 
+        y: toCanvasPoint({ x: point.x, y: point.y + 0.1 }).y }]
     };
     strokes.push(currentStroke);
     context.strokeStyle = currentStroke.color;
     context.beginPath();
-    context.moveTo(point.x, point.y);
-    context.lineTo(point.x + 0.1, point.y + 0.1);
+    context.moveTo(toCanvasPoint(point).x, toCanvasPoint(point).y);
+    context.lineTo(toCanvasPoint({ x: point.x + 0.1, y: point.y + 0.1 }).x, toCanvasPoint({ x: point.x + 0.1, y: point.y + 0.1 }).y);
     context.stroke();
     hasSignature = true;
     pad.setAttribute("aria-invalid", "false");
@@ -83,7 +88,7 @@
     if (!isDrawing) return;
     const point = signaturePoint(event);
     currentStroke.points.push(point);
-    context.lineTo(point.x, point.y);
+    context.lineTo(toCanvasPoint(point).x, toCanvasPoint(point).y);
     context.stroke();
   });
 
