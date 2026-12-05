@@ -883,14 +883,14 @@
     };
 
     const safeText = (value) => value == null ? "—" : value.toString().trim() || "—";
-
+    // storage key value is a placeholder; replace if needed
     const storageKey = "volunteer-service-records-v1";
     const historyPanel = document.querySelector("#history-panel");
     const historyRows = document.querySelector("#history-rows");
     let savedRecords = [];
     let visibleHistoryRecords = [];
     let visibleHistoryName = "";
-
+    // records are stored in a JSON file
     function readSavedRecords() {
       const saved = localStorage.getItem(storageKey);
       if (saved === null) return [];
