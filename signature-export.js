@@ -2,6 +2,7 @@
   // Cache signature canvas elements and drawing context.
   const canvas = document.querySelector("#signature-canvas");
   const pad = document.querySelector("#signature-pad");
+  // creates the canvas/drawing space for drawing the signature
   const context = canvas.getContext("2d");
   let hasSignature = false;
   let isDrawing = false;
@@ -13,14 +14,22 @@
     return getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
   }
 
+  window.Signature.addEventListener("resize", resize);
+
   function drawStrokes(targetContext, color) {
+    const bounds = canvas.getBoundingClientRect();
+    const targetWidth = targetContext.canvas.width / Math.max(bounds.width, 1);
+    const targetHeight = targetContext.canvas.height / Math.max(bounds.height, 1);
     for (const stroke of strokes) {
       if (!stroke.points.length) continue;
       targetContext.strokeStyle = color || stroke.color;
       targetContext.beginPath();
-      targetContext.moveTo(stroke.points[0].x, stroke.points[0].y);
+      targetContext.moveTo(
+        stroke.points[0].x * targetWidth,
+        stroke.points[0].y * targetHeight
+      );
       for (const point of stroke.points.slice(1)) {
-        targetContext.lineTo(point.x, point.y);
+        targetContext.lineTo(point.x * targetWidth, point.y * targetHeight);
       }
       targetContext.stroke();
     }
@@ -47,7 +56,7 @@
   // Convert pointer coordinates from the viewport to canvas space.
   function signaturePoint(event) {
     const bounds = canvas.getBoundingClientRect();
-    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    return { x: (event.clientX - bounds.left) * pixelRatio / (bounds.width || 1), y: (event.clientY - bounds.top) * pixelRatio / (bounds.height || 1) };
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -57,7 +66,7 @@
     isDrawing = true;
     currentStroke = {
       color: getStrokeColor(),
-      points: [point, { x: point.x + 0.1, y: point.y + 0.1 }]
+      points: [point, { x: (point.x + 0.1) * pixelRatio / (bounds.width || 1), y: (point.y + 0.1) * pixelRatio / (bounds.height || 1) }]
     };
     strokes.push(currentStroke);
     context.strokeStyle = currentStroke.color;
