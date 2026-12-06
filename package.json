@@ -2,7 +2,7 @@
   "name": "volunteerhoursrecord",
   "version": "1.0.0",
   "description": "To simplify the volunteer hours process, this record serves as a web app to track the volunteer hours of volunteers with a one-year maximum (default; can be changed) history. The app is meant for representatives (admin level) to use, not the volunteer.",
-  "main": "signature-export.js",
+  "main": "index.html",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -12,10 +12,13 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/max107sha110/Volunteer-Hours-Record/issues"
   },
-  "homepage": "https://github.com/max107sha110/Volunteer-Hours-Record#readme"
+  "homepage": "https://github.com/max107sha110/Volunteer-Hours-Record#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
 }
