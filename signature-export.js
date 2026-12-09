@@ -113,10 +113,13 @@
     const bounds = canvas.getBoundingClientRect();
     const pixelRatio = canvas.width / Math.max(bounds.width, 1);
     const exportCanvas = document.createElement("canvas");
-    exportCanvas.width = canvas.width;
-    exportCanvas.height = canvas.height;
+    exportCanvas.width = 300;
+    exportCanvas.height = 150;
     const exportContext = exportCanvas.getContext("2d");
-    exportContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    const scale = Math.min(exportCanvas.width / bounds.width, exportCanvas.height / bounds.height);
+    const offsetX = (exportCanvas.width - bounds.width * scale) / 2;
+    const offsetY = (exportCanvas.height - bounds.height * scale) / 2;
+    exportContext.setTransform(scale, 0, 0, scale, offsetX, offsetY);
     exportContext.lineWidth = 2.4;
     exportContext.lineCap = "round";
     exportContext.lineJoin = "round";
