@@ -9,19 +9,20 @@
   <style>
     :root {
       color-scheme: light dark;
-      --text: #000000;
+      --text: light-dark(#000000, #f5f6ef);
       /*Error colors*/
-      --red: #de2d2d;
-      --red-dark: #920c0c;
+      --red: light-dark(#de2d2d, #e04f3c);
+      --red-dark: light-dark(#920c0c, #b31010);
       /*Body colors*/
-      --body: #f5f6ef;
-      --muted: #ece7e7;
-      --line: #252222;
+      --body: light-dark(#f5f6ef, #0f0000);
+      --muted: light-dark(#e3e3e3, #1b1818);
+      --muted-hover: light-dark(#cecccc, #272525);
+      --line: light-dark(#252222, #ccc6c6);
       /*Button, accent colors*/
-      --accent: #5a9fa2;
-      --accent-dark: #2e5a89;
-      --orange: #d88832;
-      --background-glow: rgba(48, 45, 45, 0.12);
+      --accent: light-dark(#5a9fa2, #4a8ca3);
+      --accent-dark: #2f6e71;
+      --orange: light-dark(#d88832, #e9a45b);
+      --background-glow: light-dark(rgba(48, 45, 45, 0.12), rgba(48, 45, 45, 0.7));
       --signature-paper: #fffdf5;
 
       --gray: #888888;
@@ -33,31 +34,11 @@
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --text: #f5f6ef;
-      --red: #e04f3c;
-      --red-dark: #b31010;
-      --body: #0f0000;
-      --muted: #1b1818;
-      --line: #ccc6c6;
-      --accent: #4a8ca3;
-      --accent-dark: #3a6aa3;
-      --orange: #e9a45b;
-      --background-glow: rgba(48, 45, 45, 0.7);
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --text: #f5f6ef;
-        --red: #e04f3c;
-        --red-dark: #b31010;
-        --body: #0f0000;
-        --muted: #1b1818;
-        --line: #ccc6c6;
-        --accent: #4a8ca3;
-        --accent-dark: #3a6aa3;
-        --orange: #e9a45b;
-        --background-glow: rgba(48, 45, 45, 0.7);
       }
     }
 
@@ -191,6 +172,7 @@
     .auth-panel .primary-button { width: 100%; margin-top: 24px; }
     .auth-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; }
     .auth-actions button { padding: 4px 0; color: var(--accent); background: transparent; border: 0; font-size: 12px; }
+    .auth-actions button:hover { background: var(--muted); }
     .auth-message { min-height: 20px; margin: 16px 0 0; color: var(--text); font-size: 12px; }
     .auth-message[data-error="true"] { color: var(--red); }
     .account-actions { display: flex; align-items: center; gap: 12px; }
@@ -271,7 +253,7 @@
     input::placeholder, textarea::placeholder { color: #a4ada5; }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--accent-dark);
+      border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(62, 145, 233, 0.13);
     }
 
@@ -283,8 +265,8 @@
     }
 
     .signature-pad:focus-within {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(46, 90, 138, 0.13);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(62, 145, 233, 0.13);
     }
 
     .signature-pad[aria-invalid="true"] { border-color: #b45c37; }
@@ -339,7 +321,7 @@
       line-height: 1.5;
     }
 
-    .primary-button, .secondary-button, .tertiary-button {
+    .primary-button, .secondary-button, .secondary-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -354,11 +336,12 @@
 
     .primary-button {
       color: var(--text);
-      background: var(--accent);
-      border: 1px solid var(--accent);
+      background: var(--accent-dark);
+      border: 1px solid var(--muted);
     }
 
-    .primary-button:hover { background: var(--orange); }
+    .primary-button:hover { background: var(--accent); }
+    .secondary-button:hover { background: var(--muted-hover); }
     .primary-button:active, .secondary-button:active { transform: translateY(1px); }
     .primary-button:disabled { cursor: not-allowed; opacity: .55; }
 
@@ -371,16 +354,6 @@
           font-size: 12px;
         }
 
-    .secondary-button:hover { background: #f3f6f1; }
-
-    .tertiary-button {
-      min-height: 38px;
-      padding: 0 13px;
-      color: var(--accent);
-      background: var(--muted);
-      border: 1px solid var(--line);
-      font-size: 12px;
-    }
 
     .side-panel {
       position: relative;
@@ -644,11 +617,11 @@
         YOUR_ORGANIZATION Service Record
       </a>
       <div class="theme-toggle-container">
-        <button class="tertiary-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">Toggle Theme</button>
+        <button class="secondary-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">Toggle Theme</button>
       </div>
       <div class="test-mode-controls">
         <span class="test-mode-status" id="supabase-mode-status" role="status" aria-live="polite" hidden></span>
-        <button class="tertiary-button" id="supabase-mode-button" type="button">Test mode (skip login)</button>
+        <button class="secondary-button" id="supabase-mode-button" type="button">Test mode (skip login)</button>
       </div>
       <div class="account-actions" id="account-actions" hidden>
         <span class="account-email" id="account-email"></span>
@@ -672,8 +645,8 @@
         <button class="primary-button" id="auth-submit-button" type="submit">Sign in</button>
       </form>
       <div class="auth-actions">
-        <button id="auth-mode-button" type="button">Create an account</button>
-        <button id="reset-password-button" type="button">Forgot password?</button>
+        <button class="secondary-button" id="auth-mode-button" type="button">Create an account</button>
+        <button class="secondary-button" id="reset-password-button" type="button">Forgot password?</button>
       </div>
       <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
     </section>
@@ -1061,7 +1034,6 @@
         signatureCanvas.focus();
         return;
       }
-
       const values = new FormData(form);
       const eventDateValue = values.get("eventDate");
 
