@@ -10,9 +10,20 @@
   let currentStroke;
 
   // adapts signature color based on theme
-  function getStrokeColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+  let cachedStrokeColor = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+
+  function updateStrokeColor() {
+  // Read the resolved color, not the raw CSS custom property value.
+  cachedStrokeColor = getComputedStyle(document.body).color;
+  for (const stroke of strokes) {
+    stroke.color = cachedStrokeColor;
   }
+  redraw();
+  }
+
+  // Listen for theme changes to update the cached color
+  const observer = new MutationObserver((updateStrokeColor));
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   window.addEventListener("resize", resize);
   function toCanvasPoint(point) {
@@ -69,7 +80,7 @@
     const point = signaturePoint(event);
     isDrawing = true;
     currentStroke = {
-      color: getStrokeColor(),
+      color: cachedStrokeColor,
       points: [point]
     };
     strokes.push(currentStroke);
