@@ -7,141 +7,161 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="workspace" id="workspace" hidden>
-    <section class="app-card" aria-label="Volunteer service details">
-      <div class="form-panel">
-        <div class="section-heading">
-          <span class="section-number" aria-hidden="true">01</span>
-          <div>
-            <h2>Service details</h2>
-            <p>Fill in the details to prepare a service record.</p>
-          </div>
+    <header class="topbar">
+        <a class="brand" href="YOUR_ORGANIZATION.org" aria-label="Redirect to YOUR_ORGANIZATION'S homepage">
+            <img src="YOUR_ORGANIZATION_LOGO.png" alt="YOUR_ORGANIZATION logo" width="36" height="36">
+            YOUR_ORGANIZATION Service Record
+        </a>
+        <div class="theme-toggle-container">
+        <button class="secondary-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">Toggle Theme</button>
         </div>
+        <div class="account-actions" id="account-actions">
+        <span class="account-email" id="account-email"></span>
+        <button class="secondary-button" id="sign-out-button" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="workspace" id="workspace">
+        <section class="app-card" aria-label="Volunteer service details">
+        <div class="form-panel">
+            <div class="section-heading">
+            <span class="section-number" aria-hidden="true">01</span>
+            <div>
+                <h2>Service details</h2>
+                <p>Fill in the details to prepare a service record.</p>
+            </div>
+            </div>
 
-        <form id="hours-form">
-          <div class="fields">
-            <div class="field">
-              <label for="organization-name">Organization name <span class="required" aria-hidden="true">*</span></label>
-              <input id="organization-name" name="organizationName" type="text" required maxlength="120">
-            </div>
-            <div class="field">
-              <label for="representative-name">Representative name <span class="required" aria-hidden="true">*</span></label>
-              <input id="representative-name" name="representativeName" type="text" placeholder="e.g. Taylor Morgan" required maxlength="100">
-            </div>
-            <div class="field">
-              <label for="volunteer-name">Volunteer name <span class="required" aria-hidden="true">*</span></label>
-              <input id="volunteer-name" name="volunteerName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" required maxlength="100">
-              <button class="secondary-button history-lookup" id="view-history-button" type="button">View saved history</button>
-            </div>
-            <div class="field">
-              <label for="event-name">Event or activity <span class="required" aria-hidden="true">*</span></label>
-              <input id="event-name" name="eventName" type="text" placeholder="e.g. Trash pickup" required maxlength="120">
-            </div>
-            <div class="field">
-              <label for="event-date">Date of service <span class="required" aria-hidden="true">*</span></label>
-              <input id="event-date" name="eventDate" type="date" required>
-            </div>
-            <div class="field">
-              <label for="service-location">Service location</label>
-              <input id="service-location" name="serviceLocation" type="text" placeholder="e.g. Eastside pantry, 18 Maple Ave" maxlength="150">
-            </div>
-            <div class="field">
-              <label for="hours">Number of hours <span class="required" aria-hidden="true">*</span></label>
-              <input id="hours" name="hours" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01" placeholder="e.g. 3.5" required>
-              <span class="help-text">Enter hours as a number; decimals are supported.</span>
-            </div>
-            <div class="field field-wide">
-              <label for="service-notes">Impact notes</label>
-              <textarea id="service-notes" name="serviceNotes" placeholder="Summarize the support provided, outcomes, or key responsibilities."></textarea>
-            </div>
-            <div class="field field-wide">
-              <span class="field-label">Representative signature <span class="required" aria-hidden="true">*</span></span>
-              <div class="signature-pad" id="signature-pad" aria-invalid="false">
-                <canvas id="signature-canvas" role="img" tabindex="0" aria-label="Draw the representative's handwritten signature" aria-describedby="signature-help"></canvas>
-                <div class="signature-tools">
-                  <button id="clear-signature" type="button">Clear signature</button>
+            <form id="hours-form">
+            <div class="fields">
+                <div class="field">
+                <label for="organization-name">Organization name <span class="required" aria-hidden="true">*</span></label>
+                <input id="organization-name" name="organizationName" type="text" required maxlength="120">
                 </div>
-              </div>
-              <span class="help-text" id="signature-help">Sign with a mouse, touch, or stylus. Your signature is included in the downloaded record.</span>
+                <div class="field">
+                <label for="representative-name">Representative name <span class="required" aria-hidden="true">*</span></label>
+                <input id="representative-name" name="representativeName" type="text" placeholder="e.g. Taylor Morgan" required maxlength="100">
+                </div>
+                <div class="field">
+                <label for="volunteer-name">Volunteer name <span class="required" aria-hidden="true">*</span></label>
+                <input id="volunteer-name" name="volunteerName" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" required maxlength="100">
+                <button class="secondary-button history-lookup" id="view-history-button" type="button">View saved history</button>
+                </div>
+                <div class="field">
+                <label for="event-name">Event or activity <span class="required" aria-hidden="true">*</span></label>
+                <input id="event-name" name="eventName" type="text" placeholder="e.g. Trash pickup" required maxlength="120">
+                </div>
+                <div class="field">
+                <label for="event-date">Date of service <span class="required" aria-hidden="true">*</span></label>
+                <input id="event-date" name="eventDate" type="date" required>
+                </div>
+                <div class="field">
+                <label for="service-location">Service location</label>
+                <input id="service-location" name="serviceLocation" type="text" placeholder="e.g. Eastside pantry, 18 Maple Ave" maxlength="150">
+                </div>
+                <div class="field">
+                <label for="hours">Number of hours <span class="required" aria-hidden="true">*</span></label>
+                <input id="hours" name="hours" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01" placeholder="e.g. 3.5" required>
+                <span class="help-text">Enter hours as a number; decimals are supported.</span>
+                </div>
+                <div class="field field-wide">
+                <label for="service-notes">Impact notes</label>
+                <textarea id="service-notes" name="serviceNotes" placeholder="Summarize the support provided, outcomes, or key responsibilities."></textarea>
+                </div>
+                <div class="field field-wide">
+                <span class="field-label">Representative signature <span class="required" aria-hidden="true">*</span></span>
+                <div class="signature-pad" id="signature-pad" aria-invalid="false">
+                    <canvas id="signature-canvas" role="img" tabindex="0" aria-label="Draw the representative's handwritten signature" aria-describedby="signature-help"></canvas>
+                    <div class="signature-tools">
+                    <button id="clear-signature" type="button">Clear signature</button>
+                    </div>
+                </div>
+                <span class="help-text" id="signature-help">Sign with a mouse, touch, or stylus. Your signature is included in the downloaded record.</span>
+                </div>
             </div>
-          </div>
 
-          <div class="form-footer">
-            <p class="privacy-note">Saved records stay in this browser and are not sent to a server. Download the Excel history to keep a backup.</p>
-            <button class="primary-button" type="submit">
-              Create service record
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 10h11m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <div class="form-footer">
+                <p class="privacy-note">Saved records stay in this browser and are not sent to a server. Download the Excel history to keep a backup.</p>
+                <button class="primary-button" type="submit">
+                Create service record
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10h11m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                </button>
+            </div>
+            </form>
+        </div>
+        <aside class="side-panel" aria-hidden="true">
+            <p class="side-label">YOUR_ORGANIZATION Service Record</p>
+            <div class="side-bottom">
+            <p class="side-caption">YOUR_ORGANIZATION'S MOTTO</p>
+            </div>
+        </aside>
+        </section>
+
+        <section class="history-panel" id="history-panel" aria-labelledby="history-title" aria-live="polite" hidden>
+        <div class="result-top">
+            <div>
+            <h2 id="history-title">Volunteer service history</h2>
+            <p class="history-summary" id="history-summary"></p>
+            </div>
+        </div>
+        <div class="history-scroll">
+            <table class="history-table">
+            <thead>
+                <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Program / activity</th>
+                <th scope="col">Hours</th>
+                <th scope="col">Location</th>
+                <th scope="col">Verified by</th>
+                <th scope="col">Signature</th>
+                <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="history-rows"></tbody>
+            </table>
+        </div>
+        <div class="history-actions">
+            <button class="primary-button" id="download-history-button" type="button">Download one-year history (.xlsx)</button>
+        </div>
+        </section>
+
+        <section class="result" id="result" aria-labelledby="result-title" aria-live="polite" hidden>
+        <div class="result-top">
+            <div>
+            <p class="result-kicker">Volunteer service confirmation</p>
+            </div>
+            <div class="result-actions">
+            <button class="secondary-button" id="edit-button" type="button">Edit details</button>
+            <button class="primary-button" id="print-button" type="button">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M6 6V3.5h8V6m-8 8H4.5A1.5 1.5 0 0 1 3 12.5v-4A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5v4a1.5 1.5 0 0 1-1.5 1.5H14m-8-3h8v6H6v-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="14.5" cy="9.5" r=".75" fill="currentColor"/>
+                </svg>
+                Print record
             </button>
-          </div>
-        </form>
-      </div>
-      <aside class="side-panel" aria-hidden="true">
-        <p class="side-label">YOUR_ORGANIZATION Service Record</p>
-        <div class="side-bottom">
-          <p class="side-caption">YOUR_ORGANIZATION'S MOTTO</p>
+            </div>
         </div>
-      </aside>
-    </section>
-
-    <section class="history-panel" id="history-panel" aria-labelledby="history-title" aria-live="polite" hidden>
-      <div class="result-top">
-        <div>
-          <h2 id="history-title">Volunteer service history</h2>
-          <p class="history-summary" id="history-summary"></p>
+        <div class="record-grid">
+            <div class="record-item"><span>Organization</span><strong id="record-organization"></strong></div>
+            <div class="record-item"><span>Volunteer</span><strong id="record-volunteer"></strong></div>
+            <div class="record-item"><span>Program / activity</span><strong id="record-event"></strong></div>
+            <div class="record-item"><span>Service hours</span><strong id="record-hours"></strong></div>
+            <div class="record-item"><span>Date of service</span><strong id="record-date"></strong></div>
+            <div class="record-item"><span>Service location</span><strong id="record-location"></strong></div>
+            <div class="record-item"><span>Verified by</span><strong id="record-representative"></strong></div>
+            <div class="record-item"><span>Impact notes</span><strong id="record-notes"></strong></div>
+            <div class="record-item signature-item"><span>Representative signature</span><img class="signature-image" id="record-signature" alt="Handwritten representative signature"></div>
         </div>
-      </div>
-      <div class="history-scroll">
-        <table class="history-table">
-          <thead>
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Program / activity</th>
-              <th scope="col">Hours</th>
-              <th scope="col">Location</th>
-              <th scope="col">Verified by</th>
-              <th scope="col">Signature</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="history-rows"></tbody>
-        </table>
-      </div>
-      <div class="history-actions">
-        <button class="primary-button" id="download-history-button" type="button">Download one-year history (.xlsx)</button>
-      </div>
-    </section>
-
-    <section class="result" id="result" aria-labelledby="result-title" aria-live="polite" hidden>
-      <div class="result-top">
-        <div>
-          <p class="result-kicker">Volunteer service confirmation</p>
-        </div>
-        <div class="result-actions">
-          <button class="secondary-button" id="edit-button" type="button">Edit details</button>
-          <button class="primary-button" id="print-button" type="button">
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M6 6V3.5h8V6m-8 8H4.5A1.5 1.5 0 0 1 3 12.5v-4A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5v4a1.5 1.5 0 0 1-1.5 1.5H14m-8-3h8v6H6v-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="14.5" cy="9.5" r=".75" fill="currentColor"/>
-            </svg>
-            Print record
-          </button>
-        </div>
-      </div>
-      <div class="record-grid">
-        <div class="record-item"><span>Organization</span><strong id="record-organization"></strong></div>
-        <div class="record-item"><span>Volunteer</span><strong id="record-volunteer"></strong></div>
-        <div class="record-item"><span>Program / activity</span><strong id="record-event"></strong></div>
-        <div class="record-item"><span>Service hours</span><strong id="record-hours"></strong></div>
-        <div class="record-item"><span>Date of service</span><strong id="record-date"></strong></div>
-        <div class="record-item"><span>Service location</span><strong id="record-location"></strong></div>
-        <div class="record-item"><span>Verified by</span><strong id="record-representative"></strong></div>
-        <div class="record-item"><span>Impact notes</span><strong id="record-notes"></strong></div>
-        <div class="record-item signature-item"><span>Representative signature</span><img class="signature-image" id="record-signature" alt="Handwritten representative signature"></div>
-      </div>
-      <p class="result-footnote">This record confirms the service details entered above. Retain it with your organization's records as appropriate.</p>
-    </section>
-    <p class="sr-only" id="form-status" role="status"></p>
+        <p class="result-footnote">This record confirms the service details entered above. Retain it with your organization's records as appropriate.</p>
+        </section>
+        <p class="sr-only" id="form-status" role="status"></p>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="supabase-auth.js"></script>
+        <script src="supabase-config.js"></script>
+        <script src="signature-export.js"></script>
+        <script src="form-save.js"></script>
+        <script src="theme-toggle.js"></script>
+    </div>
 </body>
 </html>

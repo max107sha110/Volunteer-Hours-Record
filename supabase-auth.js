@@ -66,11 +66,9 @@
 
   function showWorkspace(user) {
     const signedIn = Boolean(user) || testMode;
-    authPanel.hidden = signedIn;
-    workspace.hidden = !signedIn;
-    accountActions.hidden = !signedIn;
+    window.location.href = signedIn ? "form.html" : "index.html";
     accountEmail.textContent = testMode ? "Test mode (login skipped)" : signedIn ? user.email || "Signed in" : "";
-    signOutButton.hidden = testMode;
+    signOutButton.hidden = false;
     if (signedIn) {
       requestAnimationFrame(() => window.Signature?.resize());
     } else {
@@ -183,6 +181,7 @@
       setAuthMessage(error.message || "Authentication failed. Please try again.", true);
     } finally {
       authSubmitButton.disabled = false;
+      window.location.href = "form.html";
     }
   });
 
