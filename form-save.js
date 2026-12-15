@@ -1,4 +1,3 @@
-import "./signature-export.js";
 (() => {
     const form = document.querySelector("#hours-form");
     const result = document.querySelector("#result");

@@ -14,6 +14,17 @@
   const accountEmail = document.querySelector("#account-email");
   const signOutButton = document.querySelector("#sign-out-button");
   const supabaseModeStorageKey = "volunteer-hours-supabase-mode";
+  const isFormPage = Boolean(document.querySelector("#hours-form"));
+  const themeToggle = document.querySelector("#theme-toggle");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const currentTheme = root.dataset.theme ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = currentTheme === "dark" ? "light" : "dark";
+    });
+  }
 
   // Track authentication mode and password recovery state.
   let authMode = "sign-in";
@@ -30,6 +41,7 @@
 
   // Update the accessible status message shown to the user.
   function setAuthMessage(message, isError = false) {
+    if (!authMessage) return;
     authMessage.textContent = message;
     authMessage.dataset.error = isError ? "true" : "false";
   }
@@ -66,32 +78,49 @@
 
   function showWorkspace(user) {
     const signedIn = Boolean(user) || testMode;
-    window.location.href = signedIn ? "form.html" : "index.html";
-    accountEmail.textContent = testMode ? "Test mode (login skipped)" : signedIn ? user.email || "Signed in" : "";
-    signOutButton.hidden = testMode;
+    if (isFormPage && !signedIn) {
+      window.location.href = "index.html";
+      return;
+    }
+    if (!isFormPage && signedIn) {
+      window.location.href = "form.html";
+      return;
+    }
+    if (accountEmail) {
+      accountEmail.textContent = testMode ? "Test mode (login skipped)" : signedIn ? user.email || "Signed in" : "";
+    }
+    if (signOutButton) signOutButton.hidden = testMode;
     if (signedIn) {
       requestAnimationFrame(() => window.Signature?.resize());
-    } else {
+    } else if (authPassword) {
       authPassword.value = "";
     }
   }
 
-  updateAuthForm();
-  supabaseModeStatus.textContent = testMode ? "TEST MODE — login skipped" : "";
-  supabaseModeStatus.hidden = !testMode;
-  if (supabaseModeReadError) {
+  if (authForm) updateAuthForm();
+  if (supabaseModeStatus) {
+    supabaseModeStatus.textContent = testMode ? "TEST MODE — login skipped" : "";
+    supabaseModeStatus.hidden = !testMode;
+  }
+  if (supabaseModeReadError && supabaseModeStatus) {
     supabaseModeStatus.textContent = `Could not read Supabase mode: ${supabaseModeReadError.message}`;
     supabaseModeStatus.hidden = false;
   }
-  supabaseModeButton.textContent = testMode ? "Exit test mode" : "Test mode (skip login)";
+  if (supabaseModeButton) {
+    supabaseModeButton.textContent = testMode ? "Exit test mode" : "Test mode (skip login)";
+  }
   const supabaseConfig = window.SUPABASE_CONFIG;
   if (testMode) {
     showWorkspace(null);
   } else if (!window.supabase) {
-    authSubmitButton.disabled = true;
-    authModeButton.disabled = true;
-    resetPasswordButton.disabled = true;
-    setAuthMessage("The Supabase client could not be loaded. Check your internet connection and reload.", true);
+    if (authForm) {
+      authSubmitButton.disabled = true;
+      authModeButton.disabled = true;
+      resetPasswordButton.disabled = true;
+      setAuthMessage("The Supabase client could not be loaded. Check your internet connection and reload.", true);
+    } else {
+      showWorkspace(null);
+    }
   } else if (!supabaseConfig ||
       typeof supabaseConfig.url !== "string" ||
       !/^https:\/\/[^/]+\/?$/.test(supabaseConfig.url) ||
@@ -99,17 +128,21 @@
       typeof supabaseConfig.anonKey !== "string" ||
       !supabaseConfig.anonKey ||
       supabaseConfig.anonKey.startsWith("YOUR_")) {
-    authSubmitButton.disabled = true;
-    authModeButton.disabled = true;
-    resetPasswordButton.disabled = true;
-    setAuthMessage(`Authentication is not configured for ${testMode ? "test" : "live"} mode. Set its Supabase project URL and anon key in supabase-config.js.`, true);
+    if (authForm) {
+      authSubmitButton.disabled = true;
+      authModeButton.disabled = true;
+      resetPasswordButton.disabled = true;
+      setAuthMessage(`Authentication is not configured for ${testMode ? "test" : "live"} mode. Set its Supabase project URL and anon key in supabase-config.js.`, true);
+    } else {
+      showWorkspace(null);
+    }
   } else {
     const supabaseUrl = supabaseConfig.url.replace(/\/$/, "");
     supabaseClient = window.supabase.createClient(supabaseUrl, supabaseConfig.anonKey);
     supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY" || recoveryMode) {
         recoveryMode = true;
-        updateAuthForm();
+        if (authForm) updateAuthForm();
         showWorkspace(null);
         setAuthMessage("Choose a new password to finish resetting your account.");
         return;
@@ -118,27 +151,35 @@
     });
     supabaseClient.auth.getSession().then(({ data, error }) => {
       if (error) {
-        setAuthMessage(`Could not restore your sign-in: ${error.message}`, true);
+        if (isFormPage) {
+          showWorkspace(null);
+        } else {
+          setAuthMessage(`Could not restore your sign-in: ${error.message}`, true);
+        }
         return;
       }
       if (recoveryMode) {
-        updateAuthForm();
+        if (authForm) updateAuthForm();
         setAuthMessage("Choose a new password to finish resetting your account.");
         return;
       }
       showWorkspace(data.session && data.session.user);
     }).catch((error) => {
-      setAuthMessage(`Could not restore your sign-in: ${error.message}`, true);
+      if (isFormPage) {
+        showWorkspace(null);
+      } else {
+        setAuthMessage(`Could not restore your sign-in: ${error.message}`, true);
+      }
     });
   }
 
-  authModeButton.addEventListener("click", () => {
+  if (authModeButton) authModeButton.addEventListener("click", () => {
     authMode = authMode === "sign-in" ? "sign-up" : "sign-in";
     setAuthMessage("");
     updateAuthForm();
   });
 
-  supabaseModeButton.addEventListener("click", () => {
+  if (supabaseModeButton) supabaseModeButton.addEventListener("click", () => {
     try {
       window.localStorage.setItem(supabaseModeStorageKey, testMode ? "live" : "test");
       window.location.reload();
@@ -148,7 +189,7 @@
     }
   });
 
-  authForm.addEventListener("submit", async (event) => {
+  if (authForm) authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!supabaseClient || !authForm.reportValidity()) return;
     const email = document.querySelector("#auth-email").value.trim();
@@ -185,7 +226,7 @@
     }
   });
 
-  resetPasswordButton.addEventListener("click", async () => {
+  if (resetPasswordButton) resetPasswordButton.addEventListener("click", async () => {
     if (!supabaseClient) return;
     const email = document.querySelector("#auth-email").value.trim();
     if (!email) {
@@ -207,9 +248,9 @@
     }
   });
 
-  document.querySelector("#sign-out-button").addEventListener("click", async () => {
+  if (signOutButton) signOutButton.addEventListener("click", async () => {
     if (!supabaseClient) return;
-    const button = document.querySelector("#sign-out-button");
+    const button = signOutButton;
     const formStatus = document.querySelector("#form-status");
     button.disabled = true;
     try {
@@ -217,7 +258,11 @@
       if (error) throw error;
       showWorkspace(null);
     } catch (error) {
-      formStatus.textContent = `Could not sign out: ${error.message}`;
+      if (formStatus) {
+        formStatus.textContent = `Could not sign out: ${error.message}`;
+      } else {
+        setAuthMessage(`Could not sign out: ${error.message}`, true);
+      }
     } finally {
       button.disabled = false;
     }

@@ -9,20 +9,18 @@
   let strokes = [];
   let currentStroke;
 
-  // adapts signature color based on theme
-  let cachedStrokeColor = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+  let cachedStrokeColor;
 
   function updateStrokeColor() {
-  // Read the resolved color, not the raw CSS custom property value.
-  cachedStrokeColor = getComputedStyle(document.body).color;
-  for (const stroke of strokes) {
-    stroke.color = cachedStrokeColor;
-  }
-  redraw();
+    cachedStrokeColor = getComputedStyle(document.body).color;
+    for (const stroke of strokes) {
+      stroke.color = cachedStrokeColor;
+    }
+    redraw();
   }
 
-  // Listen for theme changes to update the cached color
-  const observer = new MutationObserver((updateStrokeColor));
+  updateStrokeColor();
+  const observer = new MutationObserver(updateStrokeColor);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   window.addEventListener("resize", resize);
