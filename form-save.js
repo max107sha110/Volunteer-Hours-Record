@@ -1,6 +1,11 @@
 import "./signature-export.js";
 (() => {
-  const recordFields = {
+    const form = document.querySelector("#hours-form");
+    const result = document.querySelector("#result");
+    const formStatus = document.querySelector("#form-status");
+    const signatureCanvas = window.Signature.canvas;
+    const signaturePad = window.Signature.pad;
+    const recordFields = {
     organizationName: document.querySelector("#record-organization"),
     volunteerName: document.querySelector("#record-volunteer"),
     representativeName: document.querySelector("#record-representative"),

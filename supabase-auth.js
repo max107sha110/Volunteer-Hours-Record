@@ -68,7 +68,7 @@
     const signedIn = Boolean(user) || testMode;
     window.location.href = signedIn ? "form.html" : "index.html";
     accountEmail.textContent = testMode ? "Test mode (login skipped)" : signedIn ? user.email || "Signed in" : "";
-    signOutButton.hidden = false;
+    signOutButton.hidden = testMode;
     if (signedIn) {
       requestAnimationFrame(() => window.Signature?.resize());
     } else {
